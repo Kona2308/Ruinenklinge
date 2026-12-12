@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: runenklinge
+    runtime: node
+    repo: https://github.com/DEIN_GITHUB_USERNAME/ruinenklinge
+    plan: free
+    buildCommand: npm install
+    startCommand: node --disable-warning=ExperimentalWarning server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 10000
+      - key: RENDER
+        value: "true"
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
